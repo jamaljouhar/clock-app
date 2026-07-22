@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horloge & Timer Moderne</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+        <div class="header">
+            <h1>⏰ Horloge & Timer</h1>
+            <p>Application moderne de gestion du temps</p>
+        </div>
+        <div class="container">
+        <div class="clock-timer">
+            <!-- Horloge -->
+            <div class="card clock-section fade-in">
+                <h2> Horloge</h2>
+                <div id="clock" class="clock-display">00:00:00</div>
+                <div id="date" class="date-display">Chargement...</div>
+            </div>
+
+            <!-- Timer -->
+            <div class="card timer-section fade-in">
+                <h2>Timer</h2>
+                <div id="timer" class="timer-display">00:00</div>
+                
+                <div class="timer-input">
+                    <label for="timer-minutes">Durée (minutes):</label>
+                    <input type="number" id="timer-minutes" min="1" max="999" value="5">
+                </div>
+
+                <div class="timer-controls">
+                    <button id="start-timer" class="btn btn-success">Démarrer</button>
+                    <button id="pause-timer" class="btn btn-warning">Pause</button>
+                    <button id="reset-timer" class="btn btn-secondary">Reset</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Paramètres -->
+        <div class="card settings-section fade-in">
+            <h2>⚙️ Paramètres</h2>
+            
+            <div class="setting-item">
+                <span class="setting-label">Thème sombre</span>
+                <label class="switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <span class="setting-label">Format 24h</span>
+                <label class="switch">
+                    <input type="checkbox" id="format-toggle" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <span class="setting-label">Son d'alerte</span>
+                <select id="alert-sound">
+                    <option value="beep">Bip classique</option>
+                    <option value="chime">Carillon</option>
+                    <option value="bell">Cloche</option>
+                </select>
+            </div>
+
+            <div class="setting-item">
+                <span class="setting-label label-test">Tester le son</span>
+                <button id="test-sound" class="btn btn-primary">🔊 Test</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

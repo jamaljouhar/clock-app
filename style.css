@@ -1,0 +1,441 @@
+:root {
+    --primary-color: #3b82f6;
+    --primary-hover: #2563eb;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --error-color: #ef4444;
+
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-tertiary: #e2e8f0;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --border-color: #e2e8f0;
+    --shadow-light: rgba(0, 0, 0, 0.1);
+    --shadow-medium: rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="dark"] {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-tertiary: #334155;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-color: #334155;
+    --shadow-light: rgba(0, 0, 0, 0.3);
+    --shadow-medium: rgba(0, 0, 0, 0.4);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+    padding: clamp(8px, 3vw, 20px);
+}
+
+/* Respecte les préférences de mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+}
+
+/* Focus clavier visible partout où c'est utile */
+.btn:focus-visible,
+.switch input:focus-visible + .slider,
+select:focus-visible,
+.timer-input input:focus-visible,
+.card:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(16px, 3vw, 24px);
+}
+
+.card {
+    background: var(--bg-secondary);
+    border-radius: 16px;
+    padding: clamp(16px, 3vw, 24px);
+    box-shadow: 0 4px 6px var(--shadow-light);
+    border: 1px solid var(--border-color);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+/* Le hover "lift" n'a de sens que sur un pointeur qui plane réellement (souris) */
+@media (hover: hover) {
+    .card:hover {
+        box-shadow: 0 8px 25px var(--shadow-medium);
+        transform: translateY(-2px);
+    }
+}
+
+.header {
+    text-align: center;
+    margin-bottom: clamp(20px, 4vw, 32px);
+    padding: clamp(12px, 3vw, 20px) 5px;
+}
+
+.header h1 {
+    font-size: clamp(1.75rem, 5vw, 3.5rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-color), var(--success-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent; /* fallback pour les navigateurs sans prefix */
+    margin-bottom: 8px;
+    display: inline-block;
+}
+
+.header p {
+    color: var(--text-secondary);
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+}
+
+/* ==========================
+   CLOCK
+========================== */
+.clock-section {
+    text-align: center;
+}
+
+.clock-section h2 {
+    color: var(--primary-color);
+    font-weight: 800;
+    font-size: clamp(1.4rem, 3vw, 2.3rem);
+    margin-bottom: 10px;
+}
+
+.clock-display {
+    font-size: clamp(2rem, 7vw, 4rem);
+    color: var(--success-color);
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    margin-bottom: 16px;
+    padding: 20px;
+    background: var(--bg-tertiary);
+    border-radius: 12px;
+    letter-spacing: 2px;
+    word-break: break-all;
+}
+
+.date-display {
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    padding: 10px;
+}
+
+/* ==========================
+   TIMER
+========================== */
+.timer-section {
+    text-align: center;
+}
+
+.timer-section h2 {
+    font-weight: bold;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    color: var(--primary-hover);
+    margin-bottom: 20px;
+}
+
+.timer-display {
+    font-size: clamp(1.6rem, 5vw, 3rem);
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+    margin-bottom: 24px;
+    padding: 20px;
+    background: var(--bg-tertiary);
+    border-radius: 12px;
+    letter-spacing: 1px;
+    word-break: break-all;
+}
+
+.timer-controls {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.timer-input {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.timer-input label {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.timer-input input {
+    padding: 8px 12px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 1rem;
+    width: 80px;
+    text-align: center;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timer-input input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    min-width: 120px;
+}
+
+@media (hover: hover) {
+    .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px var(--shadow-medium);
+    }
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+.btn-success {
+    background: var(--success-color);
+    color: white;
+}
+
+.btn-warning {
+    background: var(--warning-color);
+    color: white;
+}
+
+.btn-secondary {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+}
+
+/* ==========================
+   SETTINGS
+========================== */
+.settings-section h2 {
+    margin-bottom: 24px;
+    font-size: 1.5rem;
+    color: var(--text-primary);
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    padding: 16px;
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.setting-item:hover {
+    background: var(--border-color);
+}
+
+.setting-label {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/* Switch toggle */
+.switch {
+    position: relative;
+    width: 60px;
+    height: 30px;
+    flex-shrink: 0;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--bg-tertiary);
+    transition: 0.3s;
+    border-radius: 30px;
+    border: 2px solid var(--border-color);
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 2px;
+    bottom: 2px;
+    background-color: var(--text-secondary);
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+input:checked + .slider:before {
+    transform: translateX(30px);
+    background-color: white;
+}
+
+/* Select personnalisé */
+select {
+    padding: 8px 12px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* ==========================
+   TIMER STATES
+========================== */
+.timer-running {
+    color: var(--success-color);
+}
+
+.timer-paused {
+    color: var(--warning-color);
+}
+
+.timer-finished {
+    color: var(--error-color);
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* ==========================
+   RESPONSIVE LAYOUT
+========================== */
+@media (min-width: 768px) {
+    .container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .header {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 1024px) {
+    .container {
+        grid-template-columns: 2fr 1fr;
+    }
+
+    .clock-timer {
+        display: grid;
+        grid-template-rows: 1fr 1fr;
+        gap: 24px;
+    }
+}
+
+@media (max-width: 767px) {
+    .header {
+        border-radius: 5px;
+    }
+
+    .card {
+        margin-bottom: 15px;
+    }
+
+    .timer-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 260px;
+    }
+
+    .setting-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ==========================
+   ENTRANCE ANIMATION
+========================== */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
