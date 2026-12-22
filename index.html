@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b1020" />
+    <meta
+      name="description"
+      content="Chronos : horloge, minuteur, chronomètre et alarmes."
+    />
+    <title>Chronos</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      try {
+        var t =
+          JSON.parse(localStorage.getItem("chronos.settings") || "{}").theme ||
+          "auto";
+        if (t === "auto")
+          t = matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+      <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="i-timer" viewBox="0 0 24 24">
+        <path
+          d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"
+        />
+      </symbol>
+      <symbol id="i-watch" viewBox="0 0 24 24">
+        <circle cx="12" cy="14" r="8" />
+        <path d="M12 14V9M9 2h6M12 2v4M19 6l-1.5 1.5" />
+      </symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24">
+        <path d="M6 17V10a6 6 0 0 1 12 0v7M4 17h16M10 21h4" />
+      </symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24">
+        <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+        <circle cx="16" cy="7" r="2" />
+        <circle cx="10" cy="17" r="2" />
+      </symbol>
+      <symbol id="i-theme" viewBox="0 0 24 24">
+        <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" />
+      </symbol>
+    </svg>
+
+    <a class="skip" href="#main">Aller au contenu</a>
+
+    <div class="app">
+      <aside class="sidebar">
+        <a class="brand" href="#accueil" style="border-radius: 10px;"
+          ><img src="icon.svg"  style="border-radius: 10px;" alt="" width="36" height="36" /><span
+            >Chronos</span
+          ></a
+        >
+        <nav aria-label="Navigation principale">
+          <a href="#accueil" data-route="accueil"
+            ><svg><use href="#i-home" /></svg><span style="color: #2981b9; font-weight: 700;">Accueil</span></a
+          >
+          <a href="#horloge" data-route="horloge"
+            ><svg><use href="#i-clock" /></svg><span style="color: #2981b9; font-weight: 700;">Horloge</span></a
+          >
+          <a href="#minuteur" data-route="minuteur"
+            ><svg><use href="#i-timer" /></svg><span style="color: #2981b9; font-weight: 700;">Minuteur</span></a
+          >
+          <a href="#chrono" data-route="chrono"
+            ><svg><use href="#i-watch" /></svg><span style="color: #2981b9; font-weight: 700;">Chrono</span></a
+          >
+          <a href="#alarmes" data-route="alarmes"
+            ><svg><use href="#i-bell" /></svg><span>Alarmes</span></a
+          >
+          <a href="#reglages" data-route="reglages"
+            ><svg><use href="#i-gear" /></svg><span style="color: #2981b9; font-weight: 700;">Réglages</span></a
+          >
+        </nav>
+      </aside>
+
+      <div class="content">
+        <header class="topbar">
+          <div>
+            <h1 id="page-title" style="color: #2981b9; font-weight: 700; font-size: 1.2rem;" >Accueil</h1>
+            <p id="top-date"></p>
+          </div>
+          <div class="top-actions">
+            <button class="btn ghost" id="install" hidden>Installer</button>
+            <button
+              class="icon-btn"
+              id="theme-toggle"
+              aria-label="Changer de thème"
+            >
+              <svg><use href="#i-theme" /></svg>
+            </button>
+          </div>
+        </header>
+
+        <main id="main">
+          <!-- ACCUEIL -->
+          <section class="page" data-page="accueil">
+            <div class="hero">
+              <p id="greeting" style="font-weight: 700; font-size: 15px;">Bonjour</p>
+              <div class="hero-time" data-clock>00:00:00</div>
+              <p data-date style="font-weight: 700;"></p>
+              <span class="chip" style="font-weight: 700;" id="timezone"></span>
+            </div>
+            <div class="grid">
+              <a class="card tile" href="#minuteur"
+                ><svg><use href="#i-timer" /></svg><span>Minuteur</span
+                ><strong id="home-timer">05:00</strong></a
+              >
+              <a class="card tile" href="#chrono"
+                ><svg><use href="#i-watch" /></svg><span>Chronomètre</span
+                ><strong id="home-stopwatch">00:00</strong></a
+              >
+              <a class="card tile" href="#alarmes"
+                ><svg><use href="#i-bell" /></svg><span>Prochaine alarme</span
+                ><strong id="home-alarm">Aucune</strong></a
+              >
+            </div>
+          </section>
+
+          <!-- HORLOGE -->
+          <section class="page" data-page="horloge">
+            <div class="card center">
+              <svg
+                class="analog"
+                viewBox="0 0 200 200"
+                role="img"
+                aria-label="Horloge analogique"
+              >
+                <circle class="face" cx="100" cy="100" r="94" />
+                <g id="ticks"></g>
+                <line id="h-hand" x1="100" y1="100" x2="100" y2="52" />
+                <line id="m-hand" x1="100" y1="100" x2="100" y2="32" />
+                <line id="s-hand" x1="100" y1="114" x2="100" y2="24" />
+                <circle class="pin" cx="100" cy="100" r="5" />
+              </svg>
+              <div class="big-time" data-clock>00:00:00</div>
+              <p class="muted" data-date></p>
+            </div>
+            <div class="card">
+              <h2>Horloges du monde</h2>
+              <form class="row" id="city-form">
+                <select id="city-select" aria-label="Ville à ajouter"></select>
+                <button class="btn primary">Ajouter</button>
+              </form>
+              <ul class="list" id="city-list"></ul>
+            </div>
+          </section>
+
+          <section class="page" data-page="minuteur">
+            <div class="card center">
+              <div class="ring">
+                <svg viewBox="0 0 120 120">
+                  <circle class="track" cx="60" cy="60" r="54" />
+                  <circle
+                    class="bar"
+                    id="timer-bar"
+                    cx="60"
+                    cy="60"
+                    r="54"
+                    pathLength="100"
+                  />
+                </svg>
+                <div>
+                  <div class="big-time" id="timer-display">05:00</div>
+                  <p class="muted" id="timer-status">Prêt</p>
+                </div>
+              </div>
+              <div class="presets" id="presets">
+                <button class="chip" data-min="1">1 min</button>
+                <button class="chip" data-min="5">5 min</button>
+                <button class="chip" data-min="10">10 min</button>
+                <button class="chip" data-min="25">25 min</button>
+                <button class="chip" data-min="45">45 min</button>
+              </div>
+              <div class="inputs">
+                <label
+                  >Heures<input
+                    type="number"
+                    id="t-h"
+                    min="0"
+                    max="99"
+                    value="0"
+                    inputmode="numeric"
+                /></label>
+                <label
+                  >Minutes<input
+                    type="number"
+                    id="t-m"
+                    min="0"
+                    max="59"
+                    value="5"
+                    inputmode="numeric"
+                /></label>
+                <label
+                  >Secondes<input
+                    type="number"
+                    id="t-s"
+                    min="0"
+                    max="59"
+                    value="0"
+                    inputmode="numeric"
+                /></label>
+              </div>
+              <div class="actions">
+                <button class="btn primary" id="timer-toggle">Démarrer</button>
+                <button class="btn ghost" id="timer-reset">
+                  Réinitialiser
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- CHRONO -->
+          <section class="page" data-page="chrono">
+            <div class="card center">
+              <div class="big-time xl" id="stopwatch-display">00:00.00</div>
+              <div class="actions">
+                <button class="btn primary" id="sw-toggle">Démarrer</button>
+                <button class="btn ghost" id="sw-lap" disabled>Tour</button>
+                <button class="btn danger" id="sw-reset">Réinitialiser</button>
+              </div>
+            </div>
+            <div class="card">
+              <h2>Tours</h2>
+              <ol class="list" id="lap-list"></ol>
+            </div>
+          </section>
+
+          <!-- ALARMES -->
+          <section class="page" data-page="alarmes">
+            <form class="card" id="alarm-form">
+              <h2 style="color: #2981b9; font-weight: 700;">Nouvelle alarme</h2>
+              <hr style="margin-bottom: 9px;">
+              <div class="row">
+                <input
+                  type="time"
+                  id="alarm-time"
+                  aria-label="Heure"
+                  required
+                />
+                <input
+                  type="text"
+                  id="alarm-label"
+                  placeholder="Nom de l'alarme"
+                  maxlength="40"
+                  aria-label="Nom"
+                />
+              </div>
+              <fieldset class="days" id="days">
+                <legend style="font-weight: 700;">Répéter (aucun jour = une seule fois)</legend>
+              </fieldset>
+              <button class="btn primary">Ajouter l'alarme</button>
+              <p class="hint">
+                Gardez Chronos ouvert : une application web ne peut pas sonner
+                une fois fermée.
+              </p>
+            </form>
+            <div class="card">
+              <h2 style="color: #2981b9; font-weight: 700;">Mes alarmes</h2>
+              <ul class="list" id="alarm-list"></ul>
+            </div>
+          </section>
+
+          <!-- RÉGLAGES -->
+          <section class="page" data-page="reglages">
+            <div class="card">
+              <h2 style="font-weight: 700; color: #2981b9; font-size: 20px;">Apparence</h2>
+              <div class="setting">
+                <label for="set-theme " style="font-weight: 700;">Thème</label>
+                <select id="set-theme">
+                  <option value="auto">Automatique</option>
+                  <option value="light">Clair</option>
+                  <option value="dark">Sombre</option>
+                </select>
+              </div>
+              <div class="setting">
+                <span style="font-weight: 700;">Couleur principale</span>
+                <div class="swatches" id="swatches"></div>
+              </div>
+            </div>
+            <div class="card">
+              <h2 style="font-weight: 700; color: #2981b9; font-size: 20px;">Horloge et sons</h2>
+              <label class="setting"
+                >Format 24 heures<input
+                  type="checkbox"
+                  class="switch"
+                  id="set-24"
+              /></label>
+              <label class="setting"
+                >Sonnerie<input type="checkbox" class="switch" id="set-sound"
+              /></label>
+              <div class="setting">
+                <span>Notifications</span
+                ><button class="btn ghost" id="notif">Activer</button>
+              </div>
+              <div class="setting">
+                <span>Tester la sonnerie</span
+                ><button class="btn ghost" id="test-sound">Écouter</button>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <dialog id="ring-dialog">
+      <svg><use href="#i-bell" /></svg>
+      <h2 id="ring-title">Alarme</h2>
+      <p id="ring-text"></p>
+      <div class="actions">
+        <button class="btn ghost" id="snooze">Dans 5 min</button>
+        <button class="btn primary" id="stop-ring">Arrêter</button>
+      </div>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
