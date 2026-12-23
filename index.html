@@ -50,6 +50,12 @@
       <symbol id="i-bell" viewBox="0 0 24 24">
         <path d="M6 17V10a6 6 0 0 1 12 0v7M4 17h16M10 21h4" />
       </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6"></path>
+        <path
+          d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"
+        ></path>
+      </symbol>
       <symbol id="i-gear" viewBox="0 0 24 24">
         <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
         <circle cx="16" cy="7" r="2" />
@@ -64,29 +70,43 @@
 
     <div class="app">
       <aside class="sidebar">
-        <a class="brand" href="#accueil" style="border-radius: 10px;"
-          ><img src="icon.svg"  style="border-radius: 10px;" alt="" width="36" height="36" /><span
-            >Chronos</span
-          ></a
+        <a class="brand" href="#accueil" style="border-radius: 10px"
+          ><img
+            src="icon.svg"
+            style="border-radius: 10px"
+            alt=""
+            width="36"
+            height="36"
+          /><span>Chronos</span></a
         >
         <nav aria-label="Navigation principale">
           <a href="#accueil" data-route="accueil"
-            ><svg><use href="#i-home" /></svg><span style="color: #2981b9; font-weight: 700;">Accueil</span></a
+            ><svg><use href="#i-home" /></svg
+            ><span style="color: #2981b9; font-weight: 700">Accueil</span></a
           >
           <a href="#horloge" data-route="horloge"
-            ><svg><use href="#i-clock" /></svg><span style="color: #2981b9; font-weight: 700;">Horloge</span></a
+            ><svg><use href="#i-clock" /></svg
+            ><span style="color: #2981b9; font-weight: 700">Horloge</span></a
           >
           <a href="#minuteur" data-route="minuteur"
-            ><svg><use href="#i-timer" /></svg><span style="color: #2981b9; font-weight: 700;">Minuteur</span></a
+            ><svg><use href="#i-timer" /></svg
+            ><span style="color: #2981b9; font-weight: 700">Minuteur</span></a
           >
           <a href="#chrono" data-route="chrono"
-            ><svg><use href="#i-watch" /></svg><span style="color: #2981b9; font-weight: 700;">Chrono</span></a
+            ><svg><use href="#i-watch" /></svg
+            ><span style="color: #2981b9; font-weight: 700">Chrono</span></a
           >
           <a href="#alarmes" data-route="alarmes"
-            ><svg><use href="#i-bell" /></svg><span>Alarmes</span></a
+            ><svg><use href="#i-bell" /></svg
+            ><span style="color: #2981b9; font-weight: 700">Alarmes</span></a
           >
+          <a href="#taches" data-route="taches">
+            <svg><use href="#i-check"></use></svg>
+            <span style="color: #2981b9; font-weight: 700">Tâches</span>
+          </a>
           <a href="#reglages" data-route="reglages"
-            ><svg><use href="#i-gear" /></svg><span style="color: #2981b9; font-weight: 700;">Réglages</span></a
+            ><svg><use href="#i-gear" /></svg
+            ><span style="color: #2981b9; font-weight: 700">Réglages</span></a
           >
         </nav>
       </aside>
@@ -94,7 +114,12 @@
       <div class="content">
         <header class="topbar">
           <div>
-            <h1 id="page-title" style="color: #2981b9; font-weight: 700; font-size: 1.2rem;" >Accueil</h1>
+            <h1
+              id="page-title"
+              style="color: #2981b9; font-weight: 700; font-size: 1.2rem"
+            >
+              Accueil
+            </h1>
             <p id="top-date"></p>
           </div>
           <div class="top-actions">
@@ -113,10 +138,12 @@
           <!-- ACCUEIL -->
           <section class="page" data-page="accueil">
             <div class="hero">
-              <p id="greeting" style="font-weight: 700; font-size: 15px;">Bonjour</p>
+              <p id="greeting" style="font-weight: 700; font-size: 15px">
+                Bonjour
+              </p>
               <div class="hero-time" data-clock>00:00:00</div>
-              <p data-date style="font-weight: 700;"></p>
-              <span class="chip" style="font-weight: 700;" id="timezone"></span>
+              <p data-date style="font-weight: 700"></p>
+              <span class="chip" style="font-weight: 700" id="timezone"></span>
             </div>
             <div class="grid">
               <a class="card tile" href="#minuteur"
@@ -246,8 +273,8 @@
           <!-- ALARMES -->
           <section class="page" data-page="alarmes">
             <form class="card" id="alarm-form">
-              <h2 style="color: #2981b9; font-weight: 700;">Nouvelle alarme</h2>
-              <hr style="margin-bottom: 9px;">
+              <h2 style="color: #2981b9; font-weight: 700">Nouvelle alarme</h2>
+              <hr style="margin-bottom: 9px" />
               <div class="row">
                 <input
                   type="time"
@@ -264,7 +291,9 @@
                 />
               </div>
               <fieldset class="days" id="days">
-                <legend style="font-weight: 700;">Répéter (aucun jour = une seule fois)</legend>
+                <legend style="font-weight: 700">
+                  Répéter (aucun jour = une seule fois)
+                </legend>
               </fieldset>
               <button class="btn primary">Ajouter l'alarme</button>
               <p class="hint">
@@ -273,17 +302,103 @@
               </p>
             </form>
             <div class="card">
-              <h2 style="color: #2981b9; font-weight: 700;">Mes alarmes</h2>
+              <h2 style="color: #2981b9; font-weight: 700">Mes alarmes</h2>
               <ul class="list" id="alarm-list"></ul>
+            </div>
+          </section>
+
+          <!-- Taches -->
+          <section class="page" data-page="taches">
+            <div class="card tasks-header">
+              <div>
+                <h2 style="color: #2981b9">Gestion des tâches</h2>
+                <p class="muted">
+                  Organise ton travail et suis ta progression.
+                </p>
+              </div>
+
+              <button class="btn primary" id="add-task">Nouvelle tâche</button>
+            </div>
+
+            <div class="grid tasks-stats">
+              <article class="card">
+                <span class="muted">Total</span>
+                <strong id="tasks-total">0</strong>
+              </article>
+
+              <article class="card">
+                <span class="muted">À faire</span>
+                <strong id="tasks-todo">0</strong>
+              </article>
+
+              <article class="card">
+                <span class="muted">En cours</span>
+                <strong id="tasks-progress">0</strong>
+              </article>
+
+              <article class="card">
+                <span class="muted">Terminées</span>
+                <strong id="tasks-done">0</strong>
+              </article>
+            </div>
+
+            <div class="card tasks-toolbar">
+              <input
+                type="search"
+                id="task-search"
+                placeholder="Rechercher une tâche..."
+              />
+
+              <select id="task-filter">
+                <option value="all">Tous les statuts</option>
+                <option value="todo">À faire</option>
+                <option value="progress">En cours</option>
+                <option value="done">Terminées</option>
+              </select>
+
+              <select id="task-priority-filter">
+                <option value="all">Toutes les priorités</option>
+                <option value="low">Basse</option>
+                <option value="medium">Moyenne</option>
+                <option value="high">Haute</option>
+              </select>
+
+              <div class="tasks-views">
+                <button class="btn primary" id="list-view">Liste</button>
+                <button class="btn ghost" id="kanban-view">Kanban</button>
+              </div>
+            </div>
+
+            <div id="tasks-list" class="card">
+              <ul class="list" id="task-list"></ul>
+            </div>
+
+            <div id="tasks-kanban" class="tasks-kanban" hidden>
+              <div class="kanban-column" data-status="todo">
+                <h3>À faire</h3>
+                <div class="kanban-items" id="kanban-todo"></div>
+              </div>
+
+              <div class="kanban-column" data-status="progress">
+                <h3>En cours</h3>
+                <div class="kanban-items" id="kanban-progress"></div>
+              </div>
+
+              <div class="kanban-column" data-status="done">
+                <h3>Terminées</h3>
+                <div class="kanban-items" id="kanban-done"></div>
+              </div>
             </div>
           </section>
 
           <!-- RÉGLAGES -->
           <section class="page" data-page="reglages">
             <div class="card">
-              <h2 style="font-weight: 700; color: #2981b9; font-size: 20px;">Apparence</h2>
+              <h2 style="font-weight: 700; color: #2981b9; font-size: 20px">
+                Apparence
+              </h2>
               <div class="setting">
-                <label for="set-theme " style="font-weight: 700;">Thème</label>
+                <label for="set-theme " style="font-weight: 700">Thème</label>
                 <select id="set-theme">
                   <option value="auto">Automatique</option>
                   <option value="light">Clair</option>
@@ -291,12 +406,14 @@
                 </select>
               </div>
               <div class="setting">
-                <span style="font-weight: 700;">Couleur principale</span>
+                <span style="font-weight: 700">Couleur principale</span>
                 <div class="swatches" id="swatches"></div>
               </div>
             </div>
             <div class="card">
-              <h2 style="font-weight: 700; color: #2981b9; font-size: 20px;">Horloge et sons</h2>
+              <h2 style="font-weight: 700; color: #2981b9; font-size: 20px">
+                Horloge et sons
+              </h2>
               <label class="setting"
                 >Format 24 heures<input
                   type="checkbox"
@@ -328,6 +445,64 @@
         <button class="btn ghost" id="snooze">Dans 5 min</button>
         <button class="btn primary" id="stop-ring">Arrêter</button>
       </div>
+    </dialog>
+
+    <dialog id="task-dialog">
+      <h2 id="task-dialog-title">Nouvelle tâche</h2>
+
+      <form id="task-form" class="task-form">
+        <input type="hidden" id="task-id" />
+
+        <label>
+          Titre de la tâche
+          <input
+            type="text"
+            id="task-title"
+            placeholder="Ex : Réviser JavaScript"
+            required
+            maxlength="100"
+          />
+        </label>
+
+        <label>
+          Description
+          <textarea
+            id="task-description"
+            placeholder="Décris ta tâche..."
+            maxlength="500"
+          ></textarea>
+        </label>
+
+        <label>
+          Priorité
+          <select id="task-priority">
+            <option value="low">Basse</option>
+            <option value="medium" selected>Moyenne</option>
+            <option value="high">Haute</option>
+          </select>
+        </label>
+
+        <label>
+          Date limite
+          <input type="date" id="task-date" />
+        </label>
+
+        <label>
+          Statut
+          <select id="task-status">
+            <option value="todo">À faire</option>
+            <option value="progress">En cours</option>
+            <option value="done">Terminée</option>
+          </select>
+        </label>
+
+        <div class="task-form-actions">
+          <button type="button" class="btn ghost" id="cancel-task">
+            Annuler
+          </button>
+          <button type="submit" class="btn primary">Enregistrer</button>
+        </div>
+      </form>
     </dialog>
 
     <script src="script.js"></script>
